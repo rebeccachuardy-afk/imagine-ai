@@ -1,0 +1,454 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Imagine AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: poster-style cream sheet, heavy red display type, primary-colour brick accents.
+   Hero = headline + live rotating brick scene; Studio = prompt + 3D build + parts + steps. */
+:root{
+  --bg:#EBE1CB; --surface:#F7F0DF; --stage:#DCCFB1; --ink:#2A2118; --muted:#6A5C4B; --line:#CFC2A5;
+  --red:#D6342A; --blue:#1F6FD1; --yellow:#F4B71F; --green:#2E9E4F; --onred:#FFF8EA;
+  --ok:#2E8B4F; --warn:#B8610B;
+  --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1C1915; --surface:#272320; --stage:#36302A; --ink:#F2E9D7; --muted:#B8AB95; --line:#463F35;
+  --red:#F2574A; --blue:#5B9CF0; --yellow:#F7C443; --green:#4FBF72; --onred:#1C1915; --ok:#5FCB85; --warn:#F0A04B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1C1915; --surface:#272320; --stage:#36302A; --ink:#F2E9D7; --muted:#B8AB95; --line:#463F35;
+  --red:#F2574A; --blue:#5B9CF0; --yellow:#F7C443; --green:#4FBF72; --onred:#1C1915; --ok:#5FCB85; --warn:#F0A04B; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);margin:0}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;font-weight:400}
+h1,h2{font-family:var(--display);text-transform:uppercase;line-height:.95;letter-spacing:.005em;color:var(--red);text-wrap:balance}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+h3{font-family:var(--body);font-weight:700;font-size:1.1rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button,input,textarea{font:inherit;color:inherit}
+.eyebrow{font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:2px solid var(--red);background:var(--red);color:var(--onred);font-weight:700;padding:.7rem 1.3rem;border-radius:999px;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--display);text-transform:uppercase;font-size:1.35rem;color:var(--red);text-decoration:none}
+.brand i{width:30px;height:30px;background:var(--red);border-radius:4px;position:relative;display:block}
+.brand i::before,.brand i::after{content:"";position:absolute;top:-4px;width:8px;height:5px;background:var(--red);border-radius:2px 2px 0 0}
+.brand i::before{left:5px}.brand i::after{right:5px}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap;font-weight:500;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--red)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:center;padding-block:1.5rem 3.5rem}
+.hero h1{font-size:clamp(4rem,12vw,8.4rem)}
+.hero h1 span{display:block;font-size:.5em;line-height:1}
+.tag{color:var(--red);font-weight:700;font-size:1.1rem;margin:1.2rem 0 .6rem;opacity:.9}
+.lede{max-width:46ch;color:var(--muted);font-size:1.08rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.heroStage{position:relative;background:var(--stage);border-radius:28px;min-width:0}
+.heroStage canvas{display:block;width:100%;aspect-ratio:1/1}
+.qrCard{position:absolute;left:-14px;bottom:20px;background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:.7rem;display:flex;gap:.7rem;align-items:center;max-width:220px;box-shadow:5px 5px 0 var(--red)}
+.qrCard svg{width:64px;height:64px;flex:none}
+.qrCard b{display:block;font-size:.88rem;line-height:1.2}
+.qrCard small{color:var(--muted);font-size:.76rem;line-height:1.2;display:block;margin-top:2px}
+.ribbon{background:var(--red);color:var(--onred);font-family:var(--display);text-transform:uppercase;font-size:clamp(1.2rem,3vw,1.9rem);letter-spacing:.04em;overflow:hidden;white-space:nowrap}
+.ribbon div{display:flex;gap:2.5rem;padding:.7rem 0;width:max-content;animation:slide 28s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding-block:4.5rem}
+.head{display:grid;gap:.8rem;margin-bottom:2rem;max-width:62ch}
+.head p{color:var(--muted)}
+.studio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.4rem;align-items:start}
+.panel{background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:1.3rem;min-width:0}
+.panel + .panel{margin-top:1.2rem}
+label.l{display:block;font-weight:700;margin-bottom:.4rem}
+textarea{width:100%;min-height:120px;resize:vertical;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:.8rem;line-height:1.45}
+textarea:focus{border-color:var(--blue);outline:none}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.setline{display:flex;gap:.6rem;align-items:center;font-size:.9rem;color:var(--muted);margin:.8rem 0 1rem}
+.setline svg{width:34px;height:34px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
+.chip{border:2px solid var(--line);background:transparent;border-radius:999px;padding:.3rem .8rem;font-size:.86rem;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--red);color:var(--red)}
+.status{min-height:1.6em;font-weight:500;margin-top:.8rem}
+.status.bad{color:var(--warn)}
+.stageBox{background:var(--stage);border-radius:16px;position:relative;touch-action:pan-y}
+.stageBox canvas{display:block;width:100%;aspect-ratio:4/3;cursor:grab}
+.stageBox .cap{position:absolute;left:14px;top:12px;right:14px;display:flex;justify-content:space-between;gap:1rem;pointer-events:none}
+.cap b{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:1.4rem;color:var(--ink);line-height:1.05}
+.cap span{font-size:.8rem;color:var(--muted);text-align:right}
+.ctl{display:flex;gap:.7rem;align-items:center;margin-top:.9rem;flex-wrap:wrap}
+.ctl input[type=range]{flex:1;min-width:140px;accent-color:var(--red)}
+.mini{border:2px solid var(--ink);background:transparent;border-radius:10px;padding:.35rem .75rem;cursor:pointer;font-weight:700;font-size:.9rem}
+.mini:hover{background:var(--ink);color:var(--surface)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.2rem}
+.two .panel{margin-top:0!important}
+.parts{display:grid;gap:.5rem;margin-top:.8rem}
+.part{display:grid;grid-template-columns:70px 1fr auto;gap:.6rem;align-items:center;font-size:.86rem}
+.track{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}
+.fill{height:100%;border-radius:6px;transition:width .4s}
+.part span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
+.steps{list-style:none;margin:.8rem 0 0;padding:0;max-height:250px;overflow:auto;display:grid;gap:.3rem}
+.steps li{border:2px solid transparent;border-radius:10px;padding:.35rem .6rem;cursor:pointer;font-size:.86rem;display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.steps li.on{border-color:var(--red);background:var(--bg)}
+.steps li.done{color:var(--muted)}
+.steps em{font-style:normal;color:var(--muted)}
+.next{margin-top:1rem}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
+.cat{display:grid;gap:.6rem;align-content:start}
+.cat h3{display:flex;align-items:center;gap:.5rem;font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:1.5rem;letter-spacing:.02em}
+.cat h3::before{content:"";width:16px;height:16px;border-radius:3px;background:var(--c)}
+.pcard{background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:.85rem .95rem;text-align:left;cursor:pointer;line-height:1.4;font-size:.94rem;transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--c)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;counter-reset:s}
+.flow article{background:var(--surface);border-radius:20px;padding:1.4rem;display:grid;gap:.6rem;align-content:start;counter-increment:s;border-top:10px solid var(--c)}
+.flow article::before{content:"Step " counter(s);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flow svg{width:84px;height:84px}
+.flow p,.feat p{color:var(--muted)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.6rem;margin-top:2.6rem}
+.feat{display:grid;gap:.4rem;align-content:start;border-top:2px solid var(--ink);padding-top:1rem}
+.safe{background:var(--surface);border-block:2px solid var(--ink)}
+.safeGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4rem;align-items:start}
+.ticks{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:.9rem}
+.ticks li{display:grid;grid-template-columns:26px 1fr;gap:.7rem}
+.ticks li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--green);margin-top:2px;box-shadow:inset 0 0 0 6px var(--green),inset 0 0 0 11px var(--surface)}
+.ticks b{display:block}
+.ticks span{color:var(--muted);font-size:.94rem}
+.dash{background:var(--bg);border:2px solid var(--ink);border-radius:20px;padding:1.2rem;min-width:0}
+.dash header{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}
+.dash .sample{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;max-height:240px;overflow:auto}
+.hist li{display:flex;justify-content:space-between;gap:.8rem;align-items:center;background:var(--surface);border-radius:10px;padding:.5rem .7rem;font-size:.9rem}
+.hist li span:first-child{min-width:0;overflow-wrap:anywhere}
+.pill{flex:none;font-size:.72rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;border:2px solid currentColor}
+.pill.ok{color:var(--ok)}.pill.no{color:var(--warn)}
+.toggles{display:grid;gap:.7rem;margin-top:1.1rem;border-top:2px dashed var(--line);padding-top:1rem}
+.tg{display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.92rem}
+.tg input{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background .2s}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--surface);transition:transform .2s}
+.tg input:checked{background:var(--green)}.tg input:checked::after{transform:translateX(18px)}
+footer{padding-block:2.4rem;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer strong{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--red);font-size:1.2rem;letter-spacing:.03em}
+@media (max-width:980px){
+  .hero,.studio,.safeGrid{grid-template-columns:minmax(0,1fr)}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats,.flow{grid-template-columns:minmax(0,1fr)}
+  .qrCard{left:12px}
+}
+@media (max-width:560px){
+  .cats,.two{grid-template-columns:minmax(0,1fr)}
+  section{padding-block:3rem}
+  .part{grid-template-columns:60px 1fr auto}
+}
+@media (prefers-reduced-motion:reduce){.ribbon div{animation:none}.btn,.pcard{transition:none}}
+</style>
+
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="#top"><i></i>Imagine AI</a>
+    <nav aria-label="Sections"><a href="#studio">Studio</a><a href="#stories">Story starters</a><a href="#how">How it works</a><a href="#safe">Parents</a></nav>
+  </div>
+  <div class="hero" id="top">
+    <div>
+      <p class="eyebrow">A new way to play with the bricks you own</p>
+      <h1>Imagine<span>AI</span></h1>
+      <p class="tag">where imagination meets artificial intelligence.</p>
+      <p class="lede">Scan the code inside the box, describe the world in your head, and watch it come together from the exact pieces in your set. Then build it, one layer at a time.</p>
+      <div class="cta"><a class="btn" href="#studio">Try the studio</a><a class="btn ghost" href="#stories">Find a story to chase</a></div>
+    </div>
+    <div class="heroStage">
+      <canvas id="heroCv" aria-label="A floating brick city slowly turning"></canvas>
+      <div class="qrCard"><svg id="qrHero" viewBox="0 0 21 21" aria-hidden="true"></svg><div><b>Scan to begin</b><small>One code in every box opens your studio.</small></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="ribbon" aria-hidden="true"><div>
+  <span>Imagine.</span><span>Create.</span><span>Innovate.</span><span>Chase your story.</span><span>Imagine.</span><span>Create.</span><span>Innovate.</span><span>Chase your story.</span>
+  <span>Imagine.</span><span>Create.</span><span>Innovate.</span><span>Chase your story.</span><span>Imagine.</span><span>Create.</span><span>Innovate.</span><span>Chase your story.</span>
+</div></div>
+
+<section id="studio"><div class="wrap">
+  <div class="head"><p class="eyebrow">Studio demo</p><h2>Tell it your story</h2><p>Type an idea or pick a starter. The studio designs a build from the pieces in the box below, so nothing in it needs buying.</p></div>
+  <div class="studio">
+    <div>
+      <div class="panel">
+        <div class="setline"><svg id="qrSet" viewBox="0 0 21 21" aria-hidden="true"></svg><span>Scanned: <b>Explorer Box</b>, 1,200 pieces</span></div>
+        <label class="l" for="prompt">What do you want to build?</label>
+        <textarea id="prompt" maxlength="240" placeholder="A castle in the clouds where a sleepy dragon guards the library of lost dreams"></textarea>
+        <div class="row" style="margin-top:.8rem"><button class="btn" id="go">Imagine it</button><button class="mini" id="shuffle" type="button">Surprise me</button></div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <div class="eyebrow" style="margin-top:.6rem">Try one</div>
+        <div class="chips" id="quick"></div>
+      </div>
+      <div class="panel next" id="nextBox" hidden>
+        <h3>What happens next?</h3>
+        <p style="color:var(--muted);font-size:.92rem;margin-top:.2rem">Every build can grow into a longer story. Pick a next chapter.</p>
+        <div class="chips" id="nextChips"></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="stageBox" id="stageBox">
+          <canvas id="mainCv" aria-label="Interactive 3D preview of the build. Drag to turn."></canvas>
+          <div class="cap"><b id="title">Floating Sky City</b><span id="meta">Drag to turn</span></div>
+        </div>
+        <div class="ctl">
+          <button class="mini" id="play" type="button">Watch it build</button>
+          <label for="layer" class="eyebrow" style="margin:0">Layer</label>
+          <input id="layer" type="range" min="1" max="10" value="10">
+          <button class="mini" id="rotL" type="button" aria-label="Turn left">&#8634;</button>
+          <button class="mini" id="rotR" type="button" aria-label="Turn right">&#8635;</button>
+        </div>
+      </div>
+      <div class="two">
+        <div class="panel"><h3>Pieces from your box</h3><div class="parts" id="parts"></div></div>
+        <div class="panel"><h3>Building steps</h3><ol class="steps" id="steps"></ol></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="stories" style="padding-top:1rem"><div class="wrap">
+  <div class="head"><p class="eyebrow">Chase your story</p><h2>Start with once upon a&nbsp;brick</h2><p>Starter prompts for kids who like fantasy, mystery and make-believe. Tap one and the studio builds it, then asks what happens next.</p></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section id="how" style="padding-top:1rem"><div class="wrap">
+  <div class="head"><p class="eyebrow">How it works</p><h2>From box to big idea</h2></div>
+  <div class="flow">
+    <article style="--c:var(--red)"><svg viewBox="0 0 21 21" id="qrFlow" aria-hidden="true"></svg><h3>Scan the code</h3><p>Each box carries a QR code that opens Imagine AI and tells it which pieces you are holding.</p></article>
+    <article style="--c:var(--yellow)"><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="8" y="18" width="68" height="44" rx="10" fill="none" stroke="currentColor" stroke-width="5"/><path d="M22 72 L22 62 L34 62" fill="currentColor"/><rect x="20" y="32" width="26" height="6" rx="3" fill="var(--red)"/><rect x="20" y="44" width="40" height="6" rx="3" fill="var(--blue)"/></svg><h3>Describe your world</h3><p>Write a sentence, or tap a starter. Language understanding picks out the place, the characters and the mood.</p></article>
+    <article style="--c:var(--blue)"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M42 10 L72 26 L72 58 L42 74 L12 58 L12 26Z" fill="var(--blue)"/><path d="M42 10 L72 26 L42 42 L12 26Z" fill="var(--yellow)"/><path d="M42 42 L72 26 L72 58 L42 74Z" fill="var(--red)"/></svg><h3>Build what you see</h3><p>Turn the 3D preview, watch the layers stack up, then follow the steps to make it for real.</p></article>
+  </div>
+  <div class="feats">
+    <div class="feat"><h3>Prompts in plain words</h3><p>No special format. Kids write the way they talk, and the studio works out what to make.</p></div>
+    <div class="feat"><h3>Only the pieces you have</h3><p>Designs are checked against the set so every build can be finished, with no extra bricks to buy.</p></div>
+    <div class="feat"><h3>Ideas that keep coming</h3><p>Suggestions offer a secret door, a bridge or a lighthouse to add, and kids choose what fits their story.</p></div>
+  </div>
+</div></section>
+
+<section class="safe" id="safe"><div class="wrap"><div class="safeGrid">
+  <div>
+    <p class="eyebrow">For parents and carers</p>
+    <h2 style="margin-top:.8rem">Made for kids, supervised by&nbsp;you</h2>
+    <ul class="ticks">
+      <li><div><b>Prompts are filtered</b><span>Harmful or unsuitable ideas are stopped before anything is made, and the child gets a friendly nudge toward a new twist.</span></div></li>
+      <li><div><b>Parent consent under 13</b><span>Younger children need a consenting parent account. Parents manage access and see every prompt and creation.</span></div></li>
+      <li><div><b>Only what is needed</b><span>No real names, photos or locations are collected. Less data kept means less data to protect.</span></div></li>
+    </ul>
+  </div>
+  <div class="dash">
+    <header><h3>Parent view</h3><span class="sample">Live from this demo</span></header>
+    <ul class="hist" id="hist"></ul>
+    <div class="toggles">
+      <label class="tg">Prompt filter for ages 5 to 12 <input type="checkbox" checked id="t1"></label>
+      <label class="tg">Weekly email of new creations <input type="checkbox" checked id="t2"></label>
+      <label class="tg">Share creations outside the family <input type="checkbox" id="t3"></label>
+    </div>
+  </div>
+</div></div></section>
+
+<div class="wrap"><footer><strong>Imagine AI</strong><span>A concept prototype for a proposed building-set feature. Not an official product. Builds shown are illustrations.</span></footer></div>
+
+<script>
+(function(){
+const C={red:'#D7342B',blue:'#1F6FD1',yellow:'#F5B820',green:'#2E9E4F',white:'#F2EFE6',tan:'#D8C49A',dark:'#34343D'};
+const NAMES={red:'Red',blue:'Blue',yellow:'Yellow',green:'Green',white:'White',tan:'Tan',dark:'Charcoal'};
+const OWN={green:320,tan:260,white:220,blue:140,red:120,yellow:90,dark:50};
+const N=14;
+
+/* QR-style art */
+function qr(svg,seed){
+  let s=seed,r=()=>{s=(s*9301+49297)%233280;return s/233280},out='';
+  const fin=(x,y)=>x<7&&y<7||x>13&&y<7||x<7&&y>13;
+  for(let y=0;y<21;y++)for(let x=0;x<21;x++){
+    let on;
+    if(fin(x,y)){const lx=x%14,ly=y%14,ex=(x>13?x-14:x),ey=(y>13?y-14:y);on=ex==0||ex==6||ey==0||ey==6||(ex>=2&&ex<=4&&ey>=2&&ey<=4)}
+    else if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12)) on=false; else on=r()>.5;
+    if(on)out+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  svg.innerHTML=`<g fill="currentColor">${out}</g>`;
+}
+qr(document.getElementById('qrHero'),7);qr(document.getElementById('qrSet'),19);qr(document.getElementById('qrFlow'),3);
+
+/* voxel models */
+function model(kind,seed){
+  const m=new Map();
+  const add=(x,y,z,c)=>{if(x<0||z<0||y<0||x>=N||z>=N)return;m.set(x+','+y+','+z,{x,y,z,c})};
+  const box=(x0,y0,z0,x1,y1,z1,c)=>{for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)for(let z=z0;z<=z1;z++)add(x,y,z,c)};
+  const ball=(cx,cy,cz,r,c)=>{for(let x=-r;x<=r;x++)for(let y=-r;y<=r;y++)for(let z=-r;z<=r;z++)if(x*x+y*y+z*z<=r*r+1)add(cx+x,cy+y,cz+z,c)};
+  const tree=(x,z,h)=>{box(x,1,z,x,h,z,'tan');ball(x,h+1,z,1,'green')};
+  if(kind==='city'){
+    box(1,0,1,12,0,12,'tan');box(1,1,1,12,1,12,'green');
+    [[2,2,3,3,4,'blue'],[2,8,3,3,3,'white'],[8,2,3,3,5,'blue'],[9,9,3,3,3,'red'],[2,5,2,2,2,'yellow'],[11,6,2,2,2,'yellow']].forEach(([x,z,w,d,h,c])=>box(x,2,z,x+w-1,1+h,z+d-1,c));
+    box(6,2,6,7,10,7,'blue');box(6,11,6,7,12,7,'white');add(6,13,6,'red');
+    ball(6,3,9,2,'white');box(4,2,4,9,2,5,'white');
+    tree(4,11,3);tree(11,3,3);tree(12,11,3);
+  }else if(kind==='castle'){
+    box(0,0,0,13,0,13,'green');
+    for(let i=2;i<=11;i++){[2,11].forEach(k=>{box(i,1,k,i,3,k,'white');box(k,1,i,k,3,i,'white')})}
+    [[1,1],[11,1],[1,11],[11,11]].forEach(([x,z])=>{box(x,1,z,x+1,6,z+1,'white');box(x,7,z,x+1,7,z+1,'red');box(x,8,z,x,8,z,'red');add(x,9,z,'yellow')});
+    box(6,1,2,7,2,2,'blue');box(5,1,5,8,7,8,'white');box(5,8,5,8,8,8,'blue');box(6,9,6,7,10,7,'red');add(6,11,6,'yellow');
+    tree(4,12,3);tree(10,12,2);
+  }else if(kind==='dragon'){
+    box(0,0,0,13,0,13,'green');box(0,1,0,13,1,13,'tan');
+    const body=[[2,10],[3,10],[4,10],[4,9],[4,8],[5,8],[6,8],[7,8],[7,7],[7,6],[7,5],[8,5],[9,5],[10,5],[10,4],[10,3]];
+    body.forEach(([x,z],i)=>{box(x,2,z,x,3,z,'green');if(i%2==0)add(x,4,z,'red')});
+    box(10,2,2,11,3,3,'green');add(11,4,2,'yellow');add(11,4,3,'yellow');add(12,3,2,'red');
+    box(1,2,11,1,2,12,'green');
+    box(5,4,6,5,7,6,'blue');box(5,6,5,5,8,5,'blue');box(6,4,10,6,6,10,'blue');
+    box(9,2,6,10,3,7,'yellow');box(3,2,3,4,3,4,'yellow');
+    ball(2,4,4,1,'green');box(2,2,4,2,3,4,'tan');
+  }else if(kind==='pool'){
+    box(0,0,0,13,0,13,'tan');box(0,1,0,13,1,13,'green');
+    box(3,0,3,10,1,9,'blue');box(2,2,2,11,2,2,'white');box(2,2,10,11,2,10,'white');box(2,2,3,2,2,9,'white');box(11,2,3,11,2,9,'white');
+    for(let i=0;i<5;i++)box(12,2+i,12-i*0,12,2+i,12,'red');
+    box(12,2,12,12,2,12,'red');box(12,3,12,12,3,12,'red');box(12,4,11,12,4,11,'yellow');box(12,5,10,12,5,10,'yellow');
+    tree(1,12,4);tree(13,1,3);tree(1,1,3);box(5,2,11,7,2,11,'yellow');box(8,2,12,9,2,12,'red');
+  }else if(kind==='space'){
+    box(0,0,0,13,0,13,'dark');box(1,1,1,12,1,12,'blue');
+    box(5,2,5,8,2,8,'tan');box(6,3,6,7,9,7,'white');box(6,10,6,7,11,7,'red');add(6,12,6,'yellow');
+    box(5,3,6,5,4,7,'red');box(8,3,6,8,4,7,'red');box(6,3,5,7,4,5,'red');box(6,3,8,7,4,8,'red');
+    add(6,7,5,'blue');
+    ball(11,6,3,2,'yellow');box(9,5,3,13,5,3,'tan');
+    ball(2,4,11,1,'white');add(3,2,2,'yellow');add(10,2,11,'yellow');
+  }else if(kind==='forest'){
+    box(0,0,0,13,0,13,'green');
+    box(6,1,6,7,6,7,'tan');ball(6,9,6,3,'green');
+    box(5,7,5,8,8,8,'yellow');box(4,9,4,9,9,9,'red');box(5,10,5,8,10,8,'red');
+    add(6,7,5,'blue');
+    tree(2,2,3);tree(11,2,4);tree(2,11,4);tree(11,11,3);tree(3,7,2);tree(11,8,2);
+    box(6,1,2,7,1,5,'tan');
+  }else{
+    let s=seed||5,r=()=>{s=(s*9301+49297)%233280;return s/233280};
+    const cs=['red','blue','yellow','green','white'];
+    box(1,0,1,12,0,12,'tan');
+    for(let i=0;i<22;i++){const x=1+Math.floor(r()*11),z=1+Math.floor(r()*11),h=1+Math.floor(r()*6),c=cs[Math.floor(r()*5)];box(x,1,z,x+(r()>.5?1:0),h,z,c)}
+    ball(6,8,6,2,'yellow');
+  }
+  return [...m.values()];
+}
+const KEYS=[['dragon',/dragon|wyvern|lizard|monster|beast/],['space',/space|rocket|moon|planet|alien|star|galaxy|robot|astronaut/],['pool',/pool|swim|beach|water|mermaid|ocean|sea\b|island|pirate|ship|whale|splash/],['forest',/tree|forest|fox|house|jungle|fairy|garden|wood|owl|bear|elf|magic/],['castle',/castle|king|queen|knight|tower|princess|prince|palace|kingdom|wizard/],['city',/city|town|future|skyscraper|village|street|train|car\b/]];
+function kindOf(t){t=t.toLowerCase();for(const [k,r] of KEYS)if(r.test(t))return k;return'mystery'}
+const TITLES={dragon:'The Dragon Hollow',space:'Moonlight Launch Pad',pool:'Splash Cove',forest:'The Treetop Hideout',castle:'Cloud Castle',city:'Floating Sky City',mystery:'Mystery Island'};
+
+/* iso renderer */
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;r=Math.min(255,r*f)|0;g=Math.min(255,g*f)|0;b=Math.min(255,b*f)|0;return`rgb(${r},${g},${b})`}
+function Viewer(cv,opts){
+  this.cv=cv;this.vox=[];this.angle=0.6;this.layers=99;this.auto=!!opts.auto;this.levels=[];
+  const ctx=cv.getContext('2d');this.ctx=ctx;
+  this.set=function(v){this.vox=v;this.levels=[...new Set(v.map(a=>a.y))].sort((a,b)=>a-b);this.lv=new Map(this.levels.map((y,i)=>[y,i]));this.draw()};
+  this.draw=function(){
+    const dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+    if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    const s=Math.min(w/(N*1.55),h/(N*1.4)),dx=.866*s,dy=.5*s,cA=Math.cos(this.angle),sA=Math.sin(this.angle),ox=w/2,oy=h*.62;
+    const list=[];
+    for(const v of this.vox){if(this.lv.get(v.y)>=this.layers)continue;
+      const cx=v.x-N/2+.5,cz=v.z-N/2+.5,rx=cx*cA-cz*sA,rz=cx*sA+cz*cA;
+      list.push({v,sx:ox+(rx-rz)*dx,sy:oy+(rx+rz)*dy-v.y*s+s*.6,k:rx+rz+v.y})}
+    list.sort((a,b)=>a.k-b.k);
+    for(const o of list){const c=C[o.v.c],{sx,sy}=o;
+      ctx.fillStyle=shade(c,1);ctx.beginPath();ctx.moveTo(sx,sy-s-dy);ctx.lineTo(sx+dx,sy-s);ctx.lineTo(sx,sy-s+dy);ctx.lineTo(sx-dx,sy-s);ctx.closePath();ctx.fill();
+      ctx.fillStyle=shade(c,.8);ctx.beginPath();ctx.moveTo(sx-dx,sy-s);ctx.lineTo(sx,sy-s+dy);ctx.lineTo(sx,sy+dy);ctx.lineTo(sx-dx,sy);ctx.closePath();ctx.fill();
+      ctx.fillStyle=shade(c,.62);ctx.beginPath();ctx.moveTo(sx+dx,sy-s);ctx.lineTo(sx,sy-s+dy);ctx.lineTo(sx,sy+dy);ctx.lineTo(sx+dx,sy);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=.6;ctx.stroke();
+      ctx.fillStyle=shade(c,.92);ctx.beginPath();ctx.ellipse(sx,sy-s,dx*.38,dy*.38,0,0,6.3);ctx.fill();
+    }
+  };
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero=new Viewer(document.getElementById('heroCv'),{auto:true});hero.set(model('city'));
+const main=new Viewer(document.getElementById('mainCv'),{auto:true});
+
+/* studio */
+const $=id=>document.getElementById(id);
+const BLOCK=/\b(kill|killing|blood|gun|guns|weapon|bomb|murder|naked|hate|suicide|drugs?|war|terror\w*)\b/i;
+const STARTERS={
+  Fantasy:['A castle in the clouds where a sleepy dragon guards the library of lost dreams','A tower built by a wizard who collects falling stars','A kingdom where the king is a very small, very brave fox','A fairy house hidden high in the oldest tree in the forest'],
+  Adventure:['A pirate cove with a secret pool that leads to the sea of sparkles','A rocket pad on the moon where I am the youngest captain','A floating city that follows the sunrise around the world','A jungle treehouse base for explorers who speak to owls'],
+  Mystery:['An island that only appears when the tide sings','A town where every house hides one secret door','A lighthouse tower that signals to a friendly whale','A castle with a hidden room that nobody has opened'],
+  'Everyday magic':['A splash pool for my pet hamster, with a very tall slide','A future village where robots bake the bread','My grandma’s garden if the flowers could walk','A school bus that is secretly a spaceship']
+};
+const COL={Fantasy:'var(--red)',Adventure:'var(--blue)',Mystery:'var(--yellow)','Everyday magic':'var(--green)'};
+const NEXT={dragon:['Now add a cave where the dragon sleeps','Give the dragon a best friend','Build the treasure it guards'],castle:['Add a secret door in the wall','Build a bridge to the next kingdom','Make a tower for the royal pet'],city:['Add a sky train between the towers','Build a park on the roof','Give the city a mysterious visitor'],pool:['Add a lighthouse on the shore','Build a hidden cave under the water','Make a boat for the journey home'],space:['Add a moon base for the crew','Build a friendly alien village','Make a second rocket for the rescue'],forest:['Add a rope bridge to the next tree','Build a hideout for the owls','Make a path to a secret clearing'],mystery:['Add a lighthouse to the island','Build a hidden door in the hills','Give the island a guardian']};
+const all=Object.values(STARTERS).flat();
+$('quick').innerHTML=[all[0],all[5],all[9],all[12],all[13]].map(t=>`<button class="chip" type="button">${t}</button>`).join('');
+$('cats').innerHTML=Object.entries(STARTERS).map(([k,v])=>`<div class="cat" style="--c:${COL[k]}"><h3>${k}</h3>${v.map(t=>`<button class="pcard" type="button">${t}</button>`).join('')}</div>`).join('');
+const history=[['A castle for my pet hamster','ok'],['A pirate ship in a bathtub sea','ok'],['A tower of friendly ghosts','ok']];
+function renderHist(){$('hist').innerHTML=history.slice(0,8).map(([t,s])=>`<li><span>“${t.replace(/</g,'&lt;')}”</span><span class="pill ${s}">${s==='ok'?'Built':'Filtered'}</span></li>`).join('')}
+renderHist();
+
+let cur=null,timer=null;
+function renderParts(v){
+  const t={};v.forEach(a=>t[a.c]=(t[a.c]||0)+1);
+  $('parts').innerHTML=Object.keys(OWN).map(k=>{const u=t[k]||0,p=Math.min(100,u/OWN[k]*100);
+    return`<div class="part"><span>${NAMES[k]}</span><div class="track"><div class="fill" style="width:${p}%;background:${C[k]}"></div></div><span>${u} / ${OWN[k]}</span></div>`}).join('');
+}
+function renderSteps(){
+  const v=main.vox,lv=main.levels;
+  $('steps').innerHTML=lv.map((y,i)=>{const t={};v.filter(a=>a.y===y).forEach(a=>t[a.c]=(t[a.c]||0)+1);
+    const txt=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c,n])=>`${n} ${NAMES[c].toLowerCase()}`).join(', ');
+    return`<li data-i="${i+1}"><b>Layer ${i+1}</b><em>${txt}</em></li>`}).join('');
+  paintSteps();
+}
+function paintSteps(){[...$('steps').children].forEach(li=>{const i=+li.dataset.i;li.className=i===main.layers?'on':i<main.layers?'done':''})}
+function setLayer(n){main.layers=n;$('layer').value=n;paintSteps();main.draw()}
+function show(text){
+  const k=kindOf(text);let seed=0;for(const ch of text)seed=(seed*31+ch.charCodeAt(0))%9973;
+  const v=model(k,seed);main.set(v);
+  $('layer').max=main.levels.length;setLayer(main.levels.length);
+  $('title').textContent=TITLES[k];$('meta').textContent=v.length+' pieces · '+main.levels.length+' layers';
+  renderParts(v);renderSteps();
+  $('nextChips').innerHTML=NEXT[k].map(t=>`<button class="chip" type="button">${t}</button>`).join('');$('nextBox').hidden=false;
+}
+function generate(){
+  const text=$('prompt').value.trim(),st=$('status');
+  if(!text){st.className='status bad';st.textContent='Write an idea first, or tap one of the starters.';return}
+  if(BLOCK.test(text)){st.className='status bad';st.textContent='That idea is not something we can build. Try a twist: a friendly version, or a brand new character.';history.unshift([text,'no']);renderHist();return}
+  const steps=['Reading your idea…','Checking the bricks in your box…','Designing the build…','Drawing the steps…'];let i=0;
+  $('go').disabled=true;st.className='status';st.textContent=steps[0];
+  clearInterval(timer);
+  const t=setInterval(()=>{i++;if(i<steps.length){st.textContent=steps[i];return}
+    clearInterval(t);$('go').disabled=false;show(text);history.unshift([text,'ok']);renderHist();
+    st.textContent='Ready. Drag the model to turn it, or watch it build.';},420);
+}
+$('go').onclick=generate;
+$('prompt').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')generate()});
+$('shuffle').onclick=()=>{$('prompt').value=all[Math.floor(Math.random()*all.length)];generate()};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.chip,.pcard');if(!b)return;
+  $('prompt').value=b.textContent;
+  if(b.classList.contains('pcard'))$('studio').scrollIntoView({behavior:reduce?'auto':'smooth'});
+  generate();
+});
+$('layer').oninput=e=>{clearInterval(timer);setLayer(+e.target.value)};
+$('play').onclick=()=>{clearInterval(timer);const m=main.levels.length;let n=0;setLayer(1);
+  timer=setInterval(()=>{n++;if(n>=m){clearInterval(timer);return}setLayer(n+1)},reduce?120:380)};
+$('steps').onclick=e=>{const li=e.target.closest('li');if(li){clearInterval(timer);setLayer(+li.dataset.i)}};
+$('rotL').onclick=()=>{main.auto=false;main.angle-=Math.PI/4;main.draw()};
+$('rotR').onclick=()=>{main.auto=false;main.angle+=Math.PI/4;main.draw()};
+let drag=null;const cvm=$('mainCv');
+cvm.addEventListener('pointerdown',e=>{drag=e.clientX;main.auto=false;cvm.setPointerCapture(e.pointerId);cvm.style.cursor='grabbing'});
+cvm.addEventListener('pointermove',e=>{if(drag===null)return;main.angle+=(e.clientX-drag)*.012;drag=e.clientX;main.draw()});
+['pointerup','pointercancel'].forEach(n=>cvm.addEventListener(n,()=>{drag=null;cvm.style.cursor='grab'}));
+['t1','t2','t3'].forEach(()=>{});
+
+$('prompt').value=STARTERS.Fantasy[0];show(STARTERS.Fantasy[0]);
+$('status').textContent='Example loaded. Edit the idea and press Imagine it.';
+
+/* ambient rotation */
+let last=0;
+function tick(t){const d=Math.min(50,t-last);last=t;
+  if(!reduce){hero.angle+=d*.0004;hero.draw();if(main.auto){main.angle+=d*.0003;main.draw()}}
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+addEventListener('resize',()=>{hero.draw();main.draw()});
+if(reduce){setTimeout(()=>{hero.draw();main.draw()},300)}
+})();
+</script>
+
+</body></html>
